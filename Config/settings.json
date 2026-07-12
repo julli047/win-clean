@@ -1,0 +1,26 @@
+{
+    "Logging": {
+        "Enabled": true,
+        "RetentionDays": 30,
+        "LogDirectory": "Logs"
+    },
+    "UI": {
+        "EnableProgressBars": true,
+        "EnableColorOutput": true,
+        "EnableUnicode": true
+    },
+    "Cleanup": {
+        "ConfirmBeforeCleanup": true,
+        "CreateRestorePoint": true,
+        "MaxParallelScans": 4
+    },
+    "Analysis": {
+        "MaxDepth": 5,
+        "FolderScanDepth": 3,
+        "LargeFolderThresholdMB": 100
+    },
+    "Exclusions": {
+        "Folders": [],
+        "Drives": []
+    }
+}

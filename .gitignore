@@ -1,0 +1,10 @@
+# Logs
+Logs/
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Build output
+*.zip
