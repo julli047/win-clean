@@ -26,18 +26,15 @@ Describe 'Get-WDCAnalysisSummary' {
     }
 
     It 'Counts scan errors' {
-        $results = @(
-            @{ Name = 'Error1'; Category = 'System'; CurrentSize = -1; RecoverableSize = -1; Risk = 'Low'; ScanError = $true }
-        )
-        $summary = Get-WDCAnalysisSummary -Results $results
+        $hasError = @{ Name = 'Test1'; Category = 'System'; CurrentSize = 100; RecoverableSize = 50; Risk = 'Low'; ScanError = $true }
+        $noError  = @{ Name = 'Test2'; Category = 'System'; CurrentSize = 200; RecoverableSize = 100; Risk = 'Low'; ScanError = $false }
+        $summary = Get-WDCAnalysisSummary -Results @($hasError, $noError)
         $summary.Errors | Should -Be 1
     }
 }
 
 Describe 'Get-WDCExpectedRecoveryRatio' {
-    It 'Returns 0.80 for User Temp' {
-        # This is a non-exported function, test via the public analysis function
-        # Just verify Invoke-WDCSystemAnalysis doesn't crash with empty targets
+    It 'Does not crash with empty targets' {
         { Invoke-WDCSystemAnalysis -ScanTargets @() } | Should -Not -Throw
     }
 }
