@@ -95,8 +95,8 @@ function Get-WDCChar {
         Returns the appropriate box-drawing character based on Unicode setting.
     #>
     param([string]$CharName)
-    if ($script:UseUnicode) { return $script:BoxChars[$CharName] }
-    return $script:AsciiChars[$CharName]
+    if ($script:UseUnicode) { return "$($script:BoxChars[$CharName])" }
+    return "$($script:AsciiChars[$CharName])"
 }
 
 function Write-WDCLine {
@@ -200,7 +200,7 @@ function Write-WDCHeader {
     $adminColor = if (Test-WDCAdministrator) { 'Green' } else { 'Yellow' }
     $adminLine = "$v  Administrator: ".PadRight($width - 18) + "$adminStatus".PadRight(15) + $v
     Write-Host "$v  Administrator: " -ForegroundColor Cyan -NoNewline
-    Write-WDCLine -Message "$adminStatus".PadRight($width - 19) + "$v" -ForegroundColor $adminColor
+    Write-WDCLine -Message ("$adminStatus".PadRight($width - 19) + "$v") -ForegroundColor $adminColor
 
     $bottomLine = $bl + ($h * ($width - 2)) + $br
     Write-WDCLine -Message $bottomLine -ForegroundColor Cyan
