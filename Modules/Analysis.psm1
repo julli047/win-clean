@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Analysis engine for Windows Deep Cleaner - read-only system analysis.
+    Analysis engine for win-clean - read-only system analysis.
 .DESCRIPTION
     Scans all target locations on the system to calculate current size and
     recoverable space. NEVER modifies any files. This is a read-only analysis

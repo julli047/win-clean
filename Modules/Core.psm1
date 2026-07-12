@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Core module for Windows Deep Cleaner - provides constants, environment detection, and shared state.
+    Core module for win-clean - provides constants, environment detection, and shared state.
 .DESCRIPTION
     This module defines version information, supported operating systems, configuration paths,
     and environment detection functions used across all other modules.
@@ -13,7 +13,7 @@ $script:ModuleRoot = Split-Path -Parent $PSScriptRoot
 $script:ConfigPath = Join-Path -Path $script:ModuleRoot -ChildPath "Config\settings.json"
 $script:LogPath = Join-Path -Path $script:ModuleRoot -ChildPath "Logs"
 $script:AppVersion = "1.0.0"
-$script:AppName = "Windows Deep Cleaner"
+$script:AppName = "win-clean"
 
 # Supported Windows versions
 $script:MinWindowsBuild = 10240  # Windows 10 RTM

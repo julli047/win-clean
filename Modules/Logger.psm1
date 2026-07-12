@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Logging module for Windows Deep Cleaner - provides structured, timestamped logging.
+    Logging module for win-clean - provides structured, timestamped logging.
 .DESCRIPTION
     Supports multiple log levels (INFO, WARN, ERROR, DEBUG), automatic log rotation,
     and both file and console output.

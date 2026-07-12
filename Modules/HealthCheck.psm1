@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Health check module for Windows Deep Cleaner - system diagnostics.
+    Health check module for win-clean - system diagnostics.
 .DESCRIPTION
     Performs comprehensive system diagnostics including Windows update status,
     disk health (SMART/TRIM), DISM/SFC integrity checks, and system configuration

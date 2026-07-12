@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Admin module for Windows Deep Cleaner - handles privilege detection and elevation.
+    Admin module for win-clean - handles privilege detection and elevation.
 .DESCRIPTION
     Provides functions to check for administrator privileges, request elevation,
     and verify that the tool has necessary permissions for its operations.
@@ -42,7 +42,7 @@ function Request-WDCElevation {
         return $true
     }
 
-    Write-WDCWarning "Windows Deep Cleaner requires administrator privileges for most operations."
+    Write-WDCWarning "win-clean requires administrator privileges for most operations."
 
     if (-not (Read-WDCConfirm -Message "Restart as Administrator?" -Default $true)) {
         return $false

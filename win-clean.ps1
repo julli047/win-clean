@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Windows Deep Cleaner - Professional Windows system cleanup utility.
+    win-clean - Professional Windows system cleanup utility.
 .DESCRIPTION
     A production-quality Windows system analysis and cleanup utility.
     Analyzes disk space, identifies cleanup opportunities, and performs
@@ -8,12 +8,12 @@
     All cleanup operations require user confirmation.
 .NOTES
     Version  : 1.0.0
-    Author   : Windows Deep Cleaner
+    Author   : win-clean
     Requires : Windows 10/11, PowerShell 5.1+
 .LINK
-    https://github.com/WindowsDeepCleaner/Windows-Deep-Cleaner
+    https://github.com/julli047/win-clean
 .EXAMPLE
-    .\Windows-Deep-Cleaner.ps1
+    .win-clean.ps1
     Runs the interactive menu-driven tool.
 #>
 
@@ -56,7 +56,7 @@ function Start-WDCApplication {
 
     # Check prerequisites
     if (-not (Test-WDCPowerShellVersion)) {
-        Write-Warning "Windows Deep Cleaner requires PowerShell 5.1 or later."
+        Write-Warning "win-clean requires PowerShell 5.1 or later."
         Write-Warning "Current version: $($PSVersionTable.PSVersion)"
         Pause
         exit 1
@@ -76,7 +76,7 @@ function Start-WDCApplication {
     Initialize-WDCLogger -LogPath $script:LogPath -Level 'INFO'
 
     # Log startup
-    Write-WDCLog -Level INFO -Message "Windows Deep Cleaner v$(Get-WDCVersion) started"
+    Write-WDCLog -Level INFO -Message "win-clean v$(Get-WDCVersion) started"
     Write-WDCLog -Level INFO -Message "OS: $((Get-WindowsVersion).ProductName) Build $((Get-WindowsVersion).Build)"
     Write-WDCLog -Level INFO -Message "PowerShell: $($PSVersionTable.PSEdition) $($PSVersionTable.PSVersion)"
 
@@ -151,7 +151,7 @@ function Invoke-WDCMainLoop {
 
         if ($selection -eq -1) {
             $exitRequested = $true
-            Write-WDCInfo "Thank you for using Windows Deep Cleaner."
+            Write-WDCInfo "Thank you for using win-clean."
             continue
         }
 
@@ -258,7 +258,7 @@ function Invoke-WDCSafeCleanupFlow {
     if ((Test-WDCAdministrator) -and (Test-WDCFeature -Feature RestorePoint)) {
         Write-WDCInfo "Creating system restore point..."
         try {
-            Checkpoint-Computer -Description 'Windows Deep Cleaner - Safe Cleanup' -RestorePointType MODIFY_SETTINGS -ErrorAction SilentlyContinue
+            Checkpoint-Computer -Description 'win-clean - Safe Cleanup' -RestorePointType MODIFY_SETTINGS -ErrorAction SilentlyContinue
         }
         catch {
             Write-WDCWarning "Failed to create restore point. Continuing anyway."

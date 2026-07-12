@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Build script for Windows Deep Cleaner.
+    Build script for win-clean.
 .DESCRIPTION
     Merges all module files into a single standalone script and validates syntax.
     Also supports packaging for distribution.
@@ -12,7 +12,7 @@
     Create a distribution package (.zip).
 .EXAMPLE
     .\build.ps1
-    Merges modules into Windows-Deep-Cleaner.ps1 and validates.
+    Merges modules into win-clean.ps1 and validates.
 .EXAMPLE
     .\build.ps1 -Package
     Creates a distribution ZIP with all source files.
@@ -26,12 +26,12 @@ param(
 
 $script:ScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $script:ModulePath = Join-Path -Path $script:ScriptRoot -ChildPath 'Modules'
-$script:OutputPath = if ($OutputPath) { $OutputPath } else { Join-Path -Path $script:ScriptRoot -ChildPath 'Windows-Deep-Cleaner.ps1' }
+$script:OutputPath = if ($OutputPath) { $OutputPath } else { Join-Path -Path $script:ScriptRoot -ChildPath 'win-clean.ps1' }
 
-$host.UI.RawUI.WindowTitle = "Windows Deep Cleaner - Build"
+$host.UI.RawUI.WindowTitle = "win-clean - Build"
 
 Write-Host "============================================" -ForegroundColor Cyan
-Write-Host " Windows Deep Cleaner - Build Script" -ForegroundColor Cyan
+Write-Host " win-clean - Build Script" -ForegroundColor Cyan
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -75,14 +75,14 @@ if ($missingModules.Count -gt 0) {
 Write-Host ""
 Write-Host "[2/4] Checking project files..." -ForegroundColor Yellow
 
-$mainScript = Join-Path -Path $script:ScriptRoot -ChildPath 'Windows-Deep-Cleaner.ps1'
+$mainScript = Join-Path -Path $script:ScriptRoot -ChildPath 'win-clean.ps1'
 $configFile = Join-Path -Path $script:ScriptRoot -ChildPath 'Config\settings.json'
 
 if (Test-Path $mainScript) {
-    Write-Host "  [OK] Windows-Deep-Cleaner.ps1" -ForegroundColor Green
+    Write-Host "  [OK] win-clean.ps1" -ForegroundColor Green
 }
 else {
-    Write-Host "  [FAIL] Windows-Deep-Cleaner.ps1 - NOT FOUND" -ForegroundColor Red
+    Write-Host "  [FAIL] win-clean.ps1 - NOT FOUND" -ForegroundColor Red
     exit 1
 }
 
@@ -163,7 +163,7 @@ if ($Package) {
     Write-Host "[EXTRA] Creating distribution package..." -ForegroundColor Yellow
 
     $version = "1.0.0"
-    $packageName = "Windows-Deep-Cleaner-v$version"
+    $packageName = "win-clean-v$version"
     $packageDir = Join-Path -Path $env:TEMP -ChildPath $packageName
     $packageZip = Join-Path -Path $script:ScriptRoot -ChildPath "$packageName.zip"
 
@@ -171,7 +171,7 @@ if ($Package) {
     New-Item -Path $packageDir -ItemType Directory -Force | Out-Null
 
     $distItems = @(
-        'Windows-Deep-Cleaner.ps1',
+        'win-clean.ps1',
         'README.md',
         'LICENSE',
         'build.ps1',

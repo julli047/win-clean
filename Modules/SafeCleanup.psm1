@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Safe cleanup module for Windows Deep Cleaner - removes only safe, temporary files.
+    Safe cleanup module for win-clean - removes only safe, temporary files.
 .DESCRIPTION
     Handles cleanup of temporary files, caches, and other safe-to-remove data.
     All operations require user confirmation before proceeding. Files are logged

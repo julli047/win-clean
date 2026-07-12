@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Utility module for Windows Deep Cleaner - helper functions for formatting, paths, and common operations.
+    Utility module for win-clean - helper functions for formatting, paths, and common operations.
 .DESCRIPTION
     Provides utility functions for size formatting, path resolution, hash calculations,
     byte conversion, and other common operations used across modules.

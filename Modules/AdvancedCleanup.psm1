@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Advanced cleanup module for Windows Deep Cleaner - system-level cleanup operations.
+    Advanced cleanup module for win-clean - system-level cleanup operations.
 .DESCRIPTION
     Handles advanced cleanup operations including DISM component store cleanup,
     Windows.old removal, driver store cleanup, event log maintenance,

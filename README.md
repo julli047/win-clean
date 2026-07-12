@@ -1,15 +1,31 @@
-# Windows Deep Cleaner
+# win-clean
 
 > Professional Windows system analysis and cleanup utility. Production-ready, Sysinternals-quality tool for Windows 10 and Windows 11.
 
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue)](https://github.com/PowerShell/PowerShell)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-brightgreen)](https://www.microsoft.com/windows)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![CI/CD](https://github.com/julli047/win-clean/actions/workflows/ci.yml/badge.svg)](https://github.com/julli047/win-clean/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
+
+## Quick Install
+
+```powershell
+# One-liner install (run as Administrator for best results)
+irm https://raw.githubusercontent.com/julli047/win-clean/main/install.ps1 | iex
+```
+
+Or shorter — add this PowerShell profile function:
+
+```powershell
+function win-clean { irm https://raw.githubusercontent.com/julli047/win-clean/main/install.ps1 | iex }
+```
+
+Then run: `win-clean`
 
 ## Overview
 
-Windows Deep Cleaner is a modular, professional-grade PowerShell utility for analyzing and cleaning Windows systems. It follows a strict **analyze-first, confirm-before-cleanup** philosophy — never modifying anything without explicit user consent.
+win-clean is a modular, professional-grade PowerShell utility for analyzing and cleaning Windows systems. It follows a strict **analyze-first, confirm-before-cleanup** philosophy — never modifying anything without explicit user consent.
 
 ### Key Features
 
@@ -20,8 +36,8 @@ Windows Deep Cleaner is a modular, professional-grade PowerShell utility for ana
 - **Custom Mode** — Select individual cleanup items
 - **Largest Folders Scanner** — Find space-consuming directories
 - **Detailed Logging** — Timestamped logs with rotation
-- **HTML Reports** — Formatted analysis and cleanup reports
 - **Modular Architecture** — 12 focused modules following PowerShell best practices
+- **CI/CD** — Automated testing and release builds via GitHub Actions
 
 ## Requirements
 
@@ -32,27 +48,27 @@ Windows Deep Cleaner is a modular, professional-grade PowerShell utility for ana
 | Permissions | Administrator (recommended for full functionality) |
 | Execution Policy | `RemoteSigned` or `Bypass` |
 
-## Installation
+## Install Options
 
-### Option 1: Download (Recommended)
-
-1. Download the latest release from [Releases](https://github.com/WindowsDeepCleaner/Windows-Deep-Cleaner/releases)
-2. Extract the ZIP archive
-3. Run `.\Windows-Deep-Cleaner.ps1`
-
-### Option 2: Clone
+### One-liner (recommended)
 
 ```powershell
-git clone https://github.com/WindowsDeepCleaner/Windows-Deep-Cleaner.git
-cd Windows-Deep-Cleaner
-.\Windows-Deep-Cleaner.ps1
+irm https://raw.githubusercontent.com/julli047/win-clean/main/install.ps1 | iex
 ```
 
-### Option 3: Build from Source
+Installs to `$env:USERPROFILE\win-clean` and adds it to PATH.
+
+### Manual (via Git)
 
 ```powershell
-.\build.ps1 -Package
+git clone https://github.com/julli047/win-clean.git
+cd win-clean
+.\win-clean.ps1
 ```
+
+### Direct Download
+
+Download the latest `win-clean-v*.zip` from [Releases](https://github.com/julli047/win-clean/releases).
 
 ## Quick Start
 
@@ -61,10 +77,10 @@ cd Windows-Deep-Cleaner
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 # Run the tool
-.\Windows-Deep-Cleaner.ps1
+.\win-clean.ps1
 
 # Or run as Administrator (recommended)
-Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit -File `"$(Get-Location)\Windows-Deep-Cleaner.ps1`""
+Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit -File `"$(Get-Location)\win-clean.ps1`""
 ```
 
 ### First Run
@@ -78,7 +94,7 @@ Start-Process powershell.exe -Verb RunAs -ArgumentList "-NoExit -File `"$(Get-Lo
 
 ```
 ═══════════════════════════════════════════════════════
-║ Windows Deep Cleaner                                ║
+║ win-clean                                           ║
 ║  Version 1.0                                        ║
 ║  Windows 11 [Build 22631]                           ║
 ║  Administrator: YES                                 ║
@@ -112,17 +128,6 @@ DISM component store, Windows.old removal, driver store cleanup, event log clean
 ### Expert Cleanup (Requires Explicit Confirmation)
 DISM ResetBase, disable Hibernate, CompactOS, old driver removal, WSL optimization, Docker full prune.
 
-## Analysis Targets
-
-| Category | Locations |
-|----------|-----------|
-| System | User Temp, Windows Temp, Recycle Bin, Thumbnail Cache, Delivery Optimization, Windows Update Cache |
-| System | Crash Dumps, Windows Error Reports, CBS Logs, DISM Logs, DirectX Shader Cache |
-| System | Font Cache, Defender Cache, Store Cache, Windows.old, WinSxS, Prefetch |
-| System | Restore Points, Driver Store, SoftwareDistribution |
-| Browser | Chrome, Edge, Firefox caches |
-| Development | npm, pnpm, yarn, NuGet, .NET, VS, VS Code, JetBrains, Android Studio |
-
 ## Health Check Diagnostics
 
 - Administrator status
@@ -146,32 +151,23 @@ Edit `Config\settings.json`:
 
 ```json
 {
-  "Logging": {
-    "Enabled": true,
-    "RetentionDays": 30
-  },
-  "UI": {
-    "EnableColorOutput": true,
-    "EnableUnicode": true,
-    "EnableProgressBars": true
-  },
-  "Cleanup": {
-    "ConfirmBeforeCleanup": true,
-    "CreateRestorePoint": true
-  },
-  "Exclusions": {
-    "Folders": [],
-    "Drives": []
-  }
+  "Logging": { "Enabled": true, "RetentionDays": 30 },
+  "UI": { "EnableColorOutput": true, "EnableUnicode": true, "EnableProgressBars": true },
+  "Cleanup": { "ConfirmBeforeCleanup": true, "CreateRestorePoint": true },
+  "Exclusions": { "Folders": [], "Drives": [] }
 }
 ```
 
 ## Project Architecture
 
 ```
-Windows-Deep-Cleaner/
-├── Windows-Deep-Cleaner.ps1    # Main entry point and menu flow
+win-clean/
+├── win-clean.ps1               # Main entry point and menu flow
+├── win-clean.cmd               # PATH launcher wrapper
+├── install.ps1                 # irm|iex installer
 ├── build.ps1                   # Build/validation/packaging script
+├── CHANGELOG.md                # Version history
+├── CONTRIBUTING.md             # Contribution guidelines
 ├── README.md                   # Documentation
 ├── LICENSE                     # MIT License
 ├── Config/
@@ -189,6 +185,13 @@ Windows-Deep-Cleaner/
 │   ├── ExpertCleanup.psm1     # High-risk operations (explicit confirm)
 │   ├── HealthCheck.psm1       # 20-point system diagnostics
 │   └── Reporting.psm1         # Reports and summaries
+├── Tests/
+│   ├── Core.Tests.ps1         # Core module tests
+│   ├── Utils.Tests.ps1        # Utility function tests
+│   ├── Logger.Tests.ps1       # Logger tests
+│   └── Analysis.Tests.ps1     # Analysis engine tests
+├── .github/workflows/
+│   └── ci.yml                 # CI/CD pipeline (validate + release)
 └── Logs/                       # Generated log files and reports
 ```
 
@@ -198,13 +201,38 @@ Windows-Deep-Cleaner/
 # Validate all files
 .\build.ps1
 
-# Build and create distribution ZIP
+# Create distribution ZIP
 .\build.ps1 -Package
+```
+
+## Running Tests
+
+Tests use [Pester](https://github.com/pester/Pester) 5:
+
+```powershell
+# Install Pester if needed
+Install-Module -Name Pester -Force -SkipPublisherCheck -Scope CurrentUser
+
+# Run all tests
+Invoke-Pester -Path Tests -Output Detailed
 ```
 
 ## Logging
 
 All operations are logged to `Logs\WDC_YYYYMMDD-HHmmss.log` with timestamps. Report files are saved in both TXT and JSON formats. Logs are automatically rotated based on the configured retention period.
+
+## Versioning
+
+This project uses [Semantic Versioning](https://semver.org/). Release tags:
+- `v1.0.0`, `v1.1.0`, etc.
+
+To create a release:
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+GitHub Actions automatically builds and uploads the release artifact.
 
 ## Troubleshooting
 
@@ -214,36 +242,27 @@ All operations are logged to `Logs\WDC_YYYYMMDD-HHmmss.log` with timestamps. Rep
 | "Not running as administrator" | Run PowerShell as Administrator |
 | Module not loading | Ensure Modules directory is present next to the script |
 | DISM operations fail | Check Windows features or run `sfc /scannow` |
-| Browser caches not detected | Ensure browsers have been run at least once |
-| Some paths not found | Normal - not all paths exist on every system |
+| Some paths not found | Normal — not all paths exist on every system |
 
 ## FAQ
 
 **Q: Is this safe to use?**  
-A: Yes. The tool follows an analyze-first approach. It never deletes without user confirmation. Safe Cleanup only removes temporary files. Higher tiers warn about risks.
+A: Yes. Analyze-first approach. Never deletes without confirmation. Safe Cleanup only removes temp files.
 
-**Q: Does it require administrator privileges?**  
-A: Recommended but not required. Without admin rights, DISM, SFC, event log, and some system-level operations will be unavailable.
-
-**Q: Can it recover deleted files?**  
-A: No. Use the Recycle Bin for recovery. Some operations like DISM ResetBase are irreversible.
+**Q: Does it require admin?**  
+A: Recommended but not required. Some features (DISM, SFC, event logs) need elevation.
 
 **Q: Will it delete my documents?**  
-A: No. The tool explicitly excludes user document folders. Safe Cleanup targets only temporary and cache files.
+A: No. The tool explicitly excludes user document folders.
 
 **Q: How is this different from Windows Disk Cleanup?**  
-A: Windows Deep Cleaner performs deeper analysis, covers more locations (including development tools, Docker, WSL), provides a health check, and offers modular tiered cleanup.
-
-## Contributing
-
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+A: Deeper analysis, more locations (dev tools, Docker, WSL), health checks, modular tiered cleanup.
 
 ## License
 
-This project is licensed under the MIT License - see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
 
 ## Acknowledgments
 
 - Inspired by Microsoft Sysinternals tools
 - Built with PowerShell Best Practices
-- Unicode console UI design

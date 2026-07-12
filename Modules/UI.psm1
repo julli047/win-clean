@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Console UI module for Windows Deep Cleaner - provides colored output, menus, progress bars, and tables.
+    Console UI module for win-clean - provides colored output, menus, progress bars, and tables.
 .DESCRIPTION
     Implements a modern console interface with Unicode box drawing, progress indicators,
     and formatted tables for a professional user experience.

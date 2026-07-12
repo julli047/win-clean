@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Expert cleanup module for Windows Deep Cleaner - high-risk system operations.
+    Expert cleanup module for win-clean - high-risk system operations.
 .DESCRIPTION
     Handles expert-level cleanup operations that carry higher risk. These include
     DISM ResetBase, disabling hibernate, CompactOS, and other advanced operations.

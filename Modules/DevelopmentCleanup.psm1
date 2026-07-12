@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Development cleanup module for Windows Deep Cleaner - manages dev tool caches.
+    Development cleanup module for win-clean - manages dev tool caches.
 .DESCRIPTION
     Detects installed development tools and safely cleans their caches.
     Automatically detects Visual Studio, VS Code, JetBrains, Node.js, .NET SDK,

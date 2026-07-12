@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Reporting module for Windows Deep Cleaner - generates clean-up reports.
+    Reporting module for win-clean - generates clean-up reports.
 .DESCRIPTION
     Creates detailed reports from analysis and cleanup operations including
     space recovery summaries, execution times, and recommendations.
@@ -110,7 +110,7 @@ function Show-WDCReport {
         [hashtable]$Report
     )
 
-    Write-WDCHeader -Title "Windows Deep Cleaner - Report"
+    Write-WDCHeader -Title "win-clean - Report"
     Write-WDCLine -Message "  Date: $($Report.Timestamp)" -ForegroundColor White
     Write-WDCLine -Message "  Duration: $($Report.Duration)" -ForegroundColor White
     Write-Host ""
@@ -198,7 +198,7 @@ function Save-WDCReport {
         $jsonPath = Join-Path -Path $Path -ChildPath "WDC_Report_$timestamp.json"
 
         $reportContent = "===========================================`r`n"
-        $reportContent += " Windows Deep Cleaner - Report`r`n"
+        $reportContent += " win-clean - Report`r`n"
         $reportContent += " Generated: $($Report.Timestamp)`r`n"
         $reportContent += " Duration: $($Report.Duration)`r`n"
         $reportContent += "===========================================`r`n`r`n"

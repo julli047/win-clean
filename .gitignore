@@ -8,3 +8,10 @@ Thumbs.db
 
 # Build output
 *.zip
+
+# Test results
+test-results.xml
+Tests/*.xml
+
+# Test temp
+Tests/TestDrive/
