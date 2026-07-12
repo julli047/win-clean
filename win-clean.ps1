@@ -565,7 +565,7 @@ function Invoke-WDCLargestFoldersFlow {
     Write-Host ""
 
     $rows = $sorted | ForEach-Object {
-        @( (Split-Path -Path $_.Path -Parent | Split-Path -Leaf) + "\" + (Split-Path -Path $_.Path -Leaf), Format-WDCFileSize -Bytes $_.SizeBytes )
+        @( (Split-Path -Path $_.Path -Parent | Split-Path -Leaf) + "\" + (Split-Path -Path $_.Path -Leaf), $(Format-WDCFileSize -Bytes $_.SizeBytes) )
     }
 
     Show-WDCTable -Headers @("Folder", "Size") -Rows $rows

@@ -15,3 +15,7 @@ Tests/*.xml
 
 # Test temp
 Tests/TestDrive/
+
+# Claude
+.claude/
+*/CLAUDE.md

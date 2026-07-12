@@ -243,7 +243,7 @@ function Invoke-WDCRemoveOldDrivers {
                 }
             }
             catch {
-                Write-WDCLog -Level WARN -Message "Failed to remove driver $oemFile: $_"
+                Write-WDCLog -Level WARN -Message "Failed to remove driver $($oemFile): $_"
             }
         }
 
