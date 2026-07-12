@@ -469,7 +469,7 @@ function Get-WDCAnalysisSummary {
 
     $totalCurrent = ($results | Where-Object { $_.CurrentSize -gt 0 } | Measure-Object -Property CurrentSize -Sum).Sum
     $totalRecoverable = ($results | Where-Object { $_.RecoverableSize -gt 0 } | Measure-Object -Property RecoverableSize -Sum).Sum
-    $errorCount = ($results | Where-Object { $_.ContainsKey("ScanError") -and $_.ScanError }).Count
+    $errorCount = 0; foreach ($item in $results) { if ($item.ScanError) { $errorCount++ } }
     $scannedCount = ($results | Where-Object { $_.CurrentSize -ge 0 }).Count
 
     $categories = $results | Group-Object -Property Category | ForEach-Object {
