@@ -289,7 +289,7 @@ function Show-WDCProgress {
     $filled = [math]::Max(0, [math]::Min($barWidth, [math]::Floor($barWidth * $PercentComplete / 100)))
     $empty = $barWidth - $filled
 
-    $block = if ($script:UseUnicode) { [char]0x2588 } else { '#' }
+    $block = if ($script:UseUnicode) { "$([char]0x2588)" } else { '#' }
     $bar = $block * $filled + '-' * $empty
 
     Write-Host "`r  [$bar] $($PercentComplete)% " -NoNewline
