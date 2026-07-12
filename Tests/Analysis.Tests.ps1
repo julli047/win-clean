@@ -5,6 +5,11 @@ BeforeAll {
     Import-Module (Join-Path $moduleRoot 'Modules\Analysis.psm1') -Force
 }
 
+function New-TestResult {
+    param($Name = 'Test', $Category = 'System', $CurrentSize = 0, $RecoverableSize = 0, $Risk = 'Low', $ScanError = $false)
+    return @{ Name = $Name; Category = $Category; CurrentSize = $CurrentSize; RecoverableSize = $RecoverableSize; Risk = $Risk; ScanError = $ScanError }
+}
+
 Describe 'Get-WDCAnalysisSummary' {
     It 'Returns a summary with zero values for empty input' {
         $summary = Get-WDCAnalysisSummary -Results @()
@@ -14,26 +19,28 @@ Describe 'Get-WDCAnalysisSummary' {
     }
 
     It 'Calculates totals from sample data' {
-        $results = @(
-            @{ Name = 'Test1'; Category = 'System'; CurrentSize = 100MB; RecoverableSize = 50MB; Risk = 'Low'; ScanError = $false }
-            @{ Name = 'Test2'; Category = 'System'; CurrentSize = 200MB; RecoverableSize = 100MB; Risk = 'Medium'; ScanError = $false }
+        $items = @(
+            New-TestResult -Name Test1 -CurrentSize 104857600 -RecoverableSize 52428800 -Risk Low -ScanError $false
+            New-TestResult -Name Test2 -CurrentSize 209715200 -RecoverableSize 104857600 -Risk Medium -ScanError $false
         )
-        $summary = Get-WDCAnalysisSummary -Results $results
+        $summary = Get-WDCAnalysisSummary -Results $items
         $summary.TotalScanned | Should -Be 2
-        $summary.TotalCurrentSize | Should -Be 300MB
-        $summary.TotalRecoverable | Should -Be 150MB
+        $summary.TotalCurrentSize | Should -Be 314572800
+        $summary.TotalRecoverable | Should -Be 157286400
         $summary.Errors | Should -Be 0
     }
 
     It 'Counts scan errors' {
-        $hasError = @{ Name = 'Test1'; Category = 'System'; CurrentSize = 100; RecoverableSize = 50; Risk = 'Low'; ScanError = $true }
-        $noError  = @{ Name = 'Test2'; Category = 'System'; CurrentSize = 200; RecoverableSize = 100; Risk = 'Low'; ScanError = $false }
-        $summary = Get-WDCAnalysisSummary -Results @($hasError, $noError)
+        $items = @(
+            New-TestResult -Name Error1 -CurrentSize 100 -RecoverableSize 50 -Risk Low -ScanError $true
+            New-TestResult -Name Good1 -CurrentSize 200 -RecoverableSize 100 -Risk Low -ScanError $false
+        )
+        $summary = Get-WDCAnalysisSummary -Results $items
         $summary.Errors | Should -Be 1
     }
 }
 
-Describe 'Get-WDCExpectedRecoveryRatio' {
+Describe 'Invoke-WDCSystemAnalysis' {
     It 'Does not crash with empty targets' {
         { Invoke-WDCSystemAnalysis -ScanTargets @() } | Should -Not -Throw
     }
